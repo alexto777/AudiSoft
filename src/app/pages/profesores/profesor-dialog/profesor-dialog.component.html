@@ -1,0 +1,17 @@
+<h2 mat-dialog-title>
+  {{ esEdicion ? 'Editar Profesor' : 'Crear Profesor' }}
+</h2>
+
+<form [formGroup]="form">
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Nombre del profesor</mat-label>
+    <input matInput formControlName="nombre">
+  </mat-form-field>
+
+  <div style="text-align: right; margin-top: 16px;">
+    <button mat-button type="button" (click)="cancelar()">Cancelar</button>
+    <button mat-raised-button color="primary" type="button" (click)="guardar()">
+      Guardar
+    </button>
+  </div>
+</form>

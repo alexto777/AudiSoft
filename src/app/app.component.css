@@ -1,0 +1,46 @@
+.dashboard {
+  height: 100vh;
+  background: #f5f6fa;
+}
+
+.sidebar {
+  width: 240px;
+  background: #1f2937;
+  color: #fff;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 20px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  color: #cbd5e1;
+  text-decoration: none;
+  border-radius: 8px;
+  margin: 4px 8px;
+}
+
+nav a:hover,
+nav a.active {
+  background: #374151;
+  color: #fff;
+}
+
+.topbar {
+  background: #ffffff;
+  color: #111827;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.page-content {
+  padding: 24px;
+}

@@ -1,0 +1,59 @@
+<h2 mat-dialog-title>
+  {{ materia }}
+</h2>
+
+<p>
+  Profesor: <strong>{{ profesor }}</strong>
+</p>
+
+<div style="margin-bottom: 16px;">
+  <button
+    mat-raised-button
+    color="primary"
+    (click)="agregarNota()"
+  >
+    ➕ Agregar nota
+  </button>
+</div>
+
+<table mat-table [dataSource]="estudiantes" class="mat-elevation-z2" style="width:100%">
+
+  <!-- Estudiante -->
+  <ng-container matColumnDef="estudiante">
+    <th mat-header-cell *matHeaderCellDef>Estudiante</th>
+    <td mat-cell *matCellDef="let e">{{ e.estudiante }}</td>
+  </ng-container>
+
+  <!-- Nota -->
+  <ng-container matColumnDef="nota">
+    <th mat-header-cell *matHeaderCellDef>Nota</th>
+    <td mat-cell *matCellDef="let e">
+      {{ e.valor ?? '—' }}
+    </td>
+  </ng-container>
+
+  <!-- Acciones -->
+  <ng-container matColumnDef="acciones">
+    <th mat-header-cell *matHeaderCellDef>Acciones</th>
+    <td mat-cell *matCellDef="let e">
+      <button mat-button color="primary" (click)="editarNota(e)">
+        {{ e.valor == null ? 'Asignar' : 'Editar' }}
+      </button>
+
+      <button *ngIf="e.valor != null"
+              mat-button color="warn"
+              (click)="eliminarNota(e)">
+        Eliminar
+      </button>
+
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+</table>
+
+<div style="text-align:right; margin-top:16px">
+  <button mat-button mat-dialog-close>Cerrar</button>
+</div>

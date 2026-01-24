@@ -1,0 +1,24 @@
+.sidebar {
+  background-color: #1f2937; /* gris oscuro elegante */
+  color: white;
+}
+
+/* Texto de los items */
+.sidebar a.mat-list-item {
+  color: white;
+}
+
+/* Íconos */
+.sidebar mat-icon {
+  color: white;
+}
+
+/* Hover */
+.sidebar a.mat-list-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Item activo */
+.sidebar a.mat-list-item.active {
+  background-color: rgba(255, 255, 255, 0.2);
+}
